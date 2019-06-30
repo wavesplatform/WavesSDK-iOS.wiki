@@ -117,7 +117,7 @@ extension AssetListViewController: UITableViewDataSource {
 ```swift
 func sendTransaction() {
      
-    // Sign transaction with seed
+    // Creation Transfer transaction and fill it with parameters
     let seed = "My seed"
     guard let chainId = WavesSDK.shared.enviroment.scheme else { return }
     guard let address = WavesCrypto.shared.address(seed: seed, chainId: chainId) else { return }
@@ -139,6 +139,7 @@ func sendTransaction() {
                                                           feeAssetId: feeAssetId,
                                                           timestamp: timestamp,
                                                           senderPublicKey: senderPublicKey)
+    // Sign transfer transaction with seed
     queryModel.signing(seed: seed, chainId: chainId)
      
     let send = NodeService.Query.Broadcast.transfer(queryModel)
