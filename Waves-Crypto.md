@@ -19,6 +19,9 @@ binary-to-text and reverse encoding function used to represent large integers as
 
 Crypto-methods blake2b, keccak and sha256 needs for creation private key from seed.
 
+###### Signification
+is the process of calculation specific crypto-function that returns a unique data array from data transaction and unique data of private key known only by owner. Signature determines issuer public key who create the transaction.
+
 ## Methods list:
 
 * blake2b()
