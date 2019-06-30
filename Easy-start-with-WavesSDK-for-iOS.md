@@ -16,7 +16,7 @@ end
 ```
 
 Add library initialization to application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?)  method in your AppDelegate-class
-```
+```swift
 import UIKit
 import WavesSDK
  
@@ -40,7 +40,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in WavesCrypto.
-```
+```swift
     // Generate or add your seed-phrase
     val newSeed: String = WavesCrypto.randomSeed()
     // Get address by seed-phrase
@@ -51,7 +51,7 @@ You can see about other methods in WavesCrypto.
 Now let's see how we can work with the blockchain.
 
 
-```
+```swift
 //
 //  ViewController.swift
 //  WavesSDK
@@ -123,7 +123,7 @@ extension AssetListViewController: UITableViewDataSource {
 ```
 
 Signing and sending a transaction:
-```
+```swift
 func sendTransaction() {
      
     let seed = "My seed"
@@ -166,4 +166,4 @@ func sendTransaction() {
 ```
 7. You can find your transaction in [Explorer](https://wavesexplorer.com) by id.
 
-8. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-android/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-android/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
+8. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
