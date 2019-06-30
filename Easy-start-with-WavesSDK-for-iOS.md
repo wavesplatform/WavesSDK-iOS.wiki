@@ -1,9 +1,7 @@
 All source-code available [here](https://github.com/wavesplatform/WavesSDK-iOS)
 
-We use the cocoapods for linking dependecy
-
-You need add the source 'https://github.com/wavesplatform/Specs.git' and also you add the pod WavesSDK into Podfile
-```
+1. We use the cocoapods for linking dependency. You need add the source 'https://github.com/wavesplatform/Specs.git' and also you add the pod WavesSDK into Podfile
+```ruby
 source 'https://github.com/wavesplatform/Specs.git'
 source 'https://github.com/CocoaPods/Specs.git'
  
@@ -14,8 +12,7 @@ target 'WavesSDKExample' do
   pod 'WavesSDK'
 end
 ```
-
-Add library initialization to application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?)  method in your AppDelegate-class
+2. Add library initialization to application() method in your AppDelegate-class 
 ```swift
 import UIKit
 import WavesSDK
@@ -39,18 +36,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
  
 }
 ```
-Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in WavesCrypto.
+3. Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in WavesCrypto.
 ```swift
-    // Generate or add your seed-phrase
-    val newSeed: String = WavesCrypto.randomSeed()
-    // Get address by seed-phrase
-    val address: String = WavesCrypto.addressBySeed(newSeed)
+// Generate or add your seed-phrase
+val newSeed: String = WavesCrypto.randomSeed()
+// Get address by seed-phrase
+val address: String = WavesCrypto.addressBySeed(newSeed)
 ```
-You can see about other methods in WavesCrypto.
+You can see about other methods in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto)
 
-Now let's see how we can work with the blockchain.
-
-
+4. Now let's see how we can work with the blockchain.
 ```swift
 //
 //  ViewController.swift
@@ -122,7 +117,7 @@ extension AssetListViewController: UITableViewDataSource {
 }
 ```
 
-Signing and sending a transaction:
+4. Signing and sending a transaction:
 ```swift
 func sendTransaction() {
      
@@ -164,6 +159,6 @@ func sendTransaction() {
         .disposed(by: disposeBag)
 }
 ```
-7. You can find your transaction in [Explorer](https://wavesexplorer.com) by id.
+5. You can find your transaction in [Explorer](https://wavesexplorer.com) by id.
 
-8. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
+6. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
