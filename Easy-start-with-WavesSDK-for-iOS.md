@@ -12,25 +12,21 @@ target 'WavesSDKExample' do
   pod 'WavesSDK'
 end
 ```
-2. Add library initialization to application() method in your AppDelegate-class 
+2. Add library initialization to application() method in your AppDelegate-class or use Test-Net for testing
 ```swift
 import UIKit
 import WavesSDK
  
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
- 
     var window: UIWindow?
- 
+    
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
          
         WavesSDK.initialization(servicesPlugins: .init(data: [],
                                                        node: [],
                                                        matcher: []),
                                 enviroment: .init(server: .testNet, timestampServerDiff: 0))
-         
-         
-                 
         return true
     }
  
@@ -76,10 +72,11 @@ final class AssetListViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
          
+        // Now you can get Waves balance from Node
         WavesSDK.shared.services
             .nodeServices
             .assetsNodeService
-            .assetsBalances(address: "3NAa6cgmVisNRzsSaaCudJPif1dMF4btbJ5")
+            .assetsBalances(address: "SomeAddressInBase58")
             .observeOn(MainScheduler.asyncInstance)
             .subscribe(onNext: { [weak self] (balances) in
                 self?.balances = balances
@@ -95,7 +92,6 @@ extension AssetListViewController: UITableViewDataSource {
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return balances?.balances.count ?? 0
     }
-     
      
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
          
@@ -121,18 +117,18 @@ extension AssetListViewController: UITableViewDataSource {
 ```swift
 func sendTransaction() {
      
+    // Sign transaction with seed
     let seed = "My seed"
     guard let chainId = WavesSDK.shared.enviroment.scheme else { return }
     guard let address = WavesCrypto.shared.address(seed: seed, chainId: chainId) else { return }
     guard let senderPublicKey = WavesCrypto.shared.publicKey(seed: seed) else { return }
      
-     
-    let recipient = address
+    let recipient = "someAddressOrAlias"
     let fee: Int64 = 100000
     let amount: Int64 = 100000
     let feeAssetId = ""
     let assetId = ""
-    let attachment = ""
+    let attachment = "Some comment to transaction"
     let timestamp = Int64(Date().timeIntervalSince1970) * 1000
      
     var queryModel = NodeService.Query.Broadcast.Transfer(recipient: recipient,
@@ -147,18 +143,19 @@ func sendTransaction() {
      
     let send = NodeService.Query.Broadcast.transfer(queryModel)
      
-     
     WavesSDK.shared.services
-        .nodeServices
-        .transactionNodeService
+        .nodeServices // You can choose different Waves services: node, matcher and data service
+        .transactionNodeService // Here methods of service
         .broadcast(query: send)
         .observeOn(MainScheduler.asyncInstance)
         .subscribe(onNext: { [weak self] (tx) in
-            print(tx)
+            print(tx) // Do something on success, now we have wavesBalance.balance in satoshi in Long
         })
         .disposed(by: disposeBag)
 }
 ```
 5. You can find your transaction in [Explorer](https://wavesexplorer.com) by id.
 
-6. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
+6. You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from Faucet. And you can check any sent transactions on Wavesexplorer in Main or Test Net
+
+7. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
