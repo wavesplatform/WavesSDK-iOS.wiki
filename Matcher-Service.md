@@ -3,7 +3,7 @@ It is matcher for DEX, decentralized exchange of Waves. It collects orders from 
 The full list of matcher methods is available at [Matcher Service Swagger](https://matcher.wavesplatform.com/api-docs/index.html#/matcher)
 
 ## Methods list:
-### Orderbook Matcher micro-service
+### Orderbook Matcher micro-service:
 * createOrder()
 ```swift
     /**
