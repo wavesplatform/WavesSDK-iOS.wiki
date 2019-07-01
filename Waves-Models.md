@@ -4,27 +4,27 @@ Models of transactions and other data transfer objects for work with Waves Servi
 
 All information sends to the blockchain by transactions signed by the sender's private key. Transactions are validates by node owner for correctness of data, commission and signature. After it transaction writes to block by miners.
 
-Find full methods list of the Node available in [Node-Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Node-Service)
+Find full methods list of the Node available in [Node-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service)
 
 There are a total of 16 transactions of the Waves platform. There is no exchange-transaction in this implementation. It will available soon. Also there is no genesis-transaction it is the first transaction in blockchain and deprecated payment-transaction.
 
-```kotlin
-        const val GENESIS = 1 // Not using
-        const val PAYMENT = 2 // Not using
-        const val ISSUE = 3
-        const val TRANSFER = 4
-        const val REISSUE = 5
-        const val BURN = 6
-        const val EXCHANGE = 7
-        const val CREATE_LEASING = 8
-        const val CANCEL_LEASING = 9
-        const val CREATE_ALIAS = 10
-        const val MASS_TRANSFER = 11
-        const val DATA = 12
-        const val ADDRESS_SCRIPT = 13
-        const val SPONSORSHIP = 14
-        const val ASSET_SCRIPT = 15
-        const val SCRIPT_INVOCATION = 16
+```swift
+enum TransactionType: Int8 {
+    case issue = 3
+    case transfer = 4
+    case reissue = 5
+    case burn = 6
+    case exchange = 7
+    case lease = 8
+    case cancelLease = 9
+    case alias = 10
+    case massTransfer = 11
+    case data = 12
+    case script = 13
+    case sponsorship = 14
+    case assetScript = 15
+    case invokeScript = 16
+}
 ```
 
 ### TransferTransaction – sends amount of asset on address
