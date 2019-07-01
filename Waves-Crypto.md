@@ -25,166 +25,166 @@ is the process of calculation specific crypto-function that returns a unique dat
 ## Methods list:
 
 * blake2b()
-```kotlin
+```swift
     /**
-     * BLAKE2 are cryptographic hash function
-     *
-     * @param input byte array of input data
-     * @return byte array of hash values
+     BLAKE2 are cryptographic hash function
+     
+     - Parameter: input byte array of input data
+     - Returns: byte array of hash values
      */
-    fun blake2b(input: Bytes): Bytes
+    func blake2b256(input: Bytes) -> Bytes
 ```
 * keccak()
-```kotlin
+```swift
    /**
-     * Keccak are secure hash algorithm
-     *
-     * @param input byte array of input data
-     * @return byte array of hash values
-     */
-    fun keccak(input: Bytes): Bytes
+     Keccak are secure hash algorithm
+     
+     - Parameter: input byte array of input data
+     - Returns: byte array of hash values
+     */ 
+    func keccak256(input: Bytes) -> Bytes
 ```
 * sha256()
-```kotlin
+```swift
     /**
-     * SHA-256 are cryptographic hash function
-     *
-     * @param input byte array of input data
-     * @return byte array of hash values
+     SHA-256 are cryptographic hash function
+     
+     - Parameter: input byte array of input data
+     - Returns: byte array of hash values
      */
-    fun sha256(input: Bytes): Bytes
+    func sha256(input: Bytes) -> Bytes
 ```
 * base58encode()
-```kotlin
+```swift
     /**
-     * Base58 binary-to-text encoding function used to represent large integers as alphanumeric text.
-     * Compared to Base64 like in base64encode(), the following similar-looking letters are omitted:
-     * 0 (zero), O (capital o), I (capital i) and l (lower case L) as well
-     * as the non-alphanumeric characters + (plus) and / (slash)
-     *
-     * @param input byte array containing binary data to encode
-     * @return encoded string containing Base58 characters
+     Base58 binary-to-text encoding function used to represent large integers as alphanumeric text.
+     Compared to Base64 like in base64encode(), the following similar-looking letters are omitted:
+     0 (zero), O (capital o), I (capital i) and l (lower case L) as well
+     as the non-alphanumeric characters + (plus) and / (slash)
+     
+     - Parameter: input byte array containing binary data to encode
+     - Returns: encoded string containing Base58 characters
      */
-    fun base58encode(input: Bytes): String
+    func base58encode(input: Bytes) -> String?
 ```
 * base58decode()
-```kotlin
+```swift
     /**
-     * Base58 text-to-binary function used to restore data encoded by Base58,
-     * reverse of base58encode()
-     *
-     * @param input encoded Base58 string
-     * @return decoded byte array
+     Base58 text-to-binary function used to restore data encoded by Base58,
+     reverse of base58encode()
+     
+     - Parameter: input encoded Base58 string
+     - Returns: decoded byte array
      */
-    fun base58decode(input: String): Bytes
+    func base58decode(input: String) -> Bytes?
 ```
 * base64encode()
-```kotlin
+```swift
     /**
-     *  Base64 binary-to-text encoding function used to represent binary data in an ASCII
-     *  string format by translating it into a radix-64 representation.
-     *  The implementation uses A–Z, a–z, and 0–9 for the first 62 values and '+', '/'
-     *
-     *  @param input byte array containing binary data to encode.
-     *  @return String containing Base64 characters
+      Base64 binary-to-text encoding function used to represent binary data in an ASCII
+      string format by translating it into a radix-64 representation.
+      The implementation uses A–Z, a–z, and 0–9 for the first 62 values and '+', '/'
+     
+      - Parameter: input byte array containing binary data to encode.
+      - Returns: String containing Base64 characters
      */
-    fun base64encode(input: Bytes): String
+    func base64encode(input: Bytes) -> String
 ```
 * base64decode()
-```kotlin
+```swift
     /**
-     * Base64 text-to-binary function used to restore data encoded by Base64,
-     * reverse of base64encode()
-     *
-     * @param input encoded Base64 string
-     * @return decoded byte array
+     Base64 text-to-binary function used to restore data encoded by Base64,
+     reverse of base64encode()
+     
+     - Parameter: input encoded Base64 string
+     - Returns: decoded byte array
      */
-    fun base64decode(input: String): Bytes
+    func base64decode(input: String) -> Bytes?
 ```
 * keyPair()
-```kotlin
+```swift
     /**
-     * @return a public and private key-pair by seed-phrase
+     - Returns: a public and private key-pair by seed-phrase
      */
-    fun keyPair(seed: Seed): KeyPair
+    func keyPair(seed: Seed) -> KeyPair?
 ```
 * publicKey()
-```kotlin
+```swift
     /**
-     * @return a public key as String by seed-phrase
+     - Returns: a public key as String by seed-phrase
      */
-    fun publicKey(seed: Seed): PublicKey
+    func publicKey(seed: Seed) -> PublicKey?
 ```
 * privateKey()
-```kotlin
+```swift
     /**
-     * @return a private key as String by seed-phrase
+     - Returns: a private key as String by seed-phrase
      */
-    fun privateKey(seed: Seed): PrivateKey
+    func privateKey(seed: Seed) -> PrivateKey?
 ```
-* addressByPublicKey()
-```kotlin
+* address(publicKey: PublicKey)
+```swift
     /**
-     * @return a new generated Waves address as String from the publicKey and chainId
+     - Returns: a new generated Waves address as String from the publicKey and chainId
      */
-    fun addressByPublicKey(publicKey: PublicKey, chainId: String?): Address
+    func address(publicKey: PublicKey, chainId: String?) -> Address?
 ```
-* addressBySeed()
-```kotlin
+* address(seed: Seed)
+```swift
     /**
-     * @return a new generated Waves address as String from the seed-phrase
+     - Returns: a new generated Waves address as String from the seed-phrase
      */
-    fun addressBySeed(seed: Seed, chainId: String?): Address
+    func address(seed: Seed, chainId: String?) -> Address?
 ```
 * randomSeed()
-```kotlin
+```swift
     /**
-     * Random Seed-phrase generator from 2048 prepared words.
-     * It's a list of words which store all the information needed to recover a private key
-     * @return a new randomly generated BIP39 seed-phrase
+     Random Seed-phrase generator from 2048 prepared words.
+     It is a list of words which store all the information needed to recover a private key
+     - Returns: a new randomly generated BIP39 seed-phrase
      */
-    fun randomSeed(): Seed
+    func randomSeed() -> Seed
 ```
-* signBytesWithPrivateKey()
-```kotlin
+* signBytes(bytes: Bytes, privateKey: PrivateKey)
+```swift
     /**
-     * @param privateKey is a key to an address that gives access
-     * to the management of the tokens on that address as String.
-     * It is string encoded by Base58 from byte array.
-     * @return signature for the bytes by privateKey as byte array
+     - Parameter: privateKey is a key to an address that gives access
+     to the management of the tokens on that address as String.
+     It is string encoded by Base58 from byte array.
+     - Returns: signature for the bytes by privateKey as byte array
      */
-    fun signBytesWithPrivateKey(bytes: Bytes, privateKey: PrivateKey): Bytes
+    func signBytes(bytes: Bytes, privateKey: PrivateKey) -> Bytes?
 ```
-* signBytesWithSeed()
-```kotlin
+* signBytes(bytes: Bytes, seed: Seed)
+```swift
     /**
-     * @return signature for the bytes by seed-phrase as byte array
+     - Returns: signature for the bytes by seed-phrase as byte array
      */
-    fun signBytesWithSeed(bytes: Bytes, seed: Seed): Bytes
+    func signBytes(bytes: Bytes, seed: Seed) -> Bytes?
 ```
 * verifySignature()
-```kotlin
+```swift
     /**
-     * @return true if signature is a valid signature of bytes by publicKey
+     - Returns: true if signature is a valid signature of bytes by publicKey
      */
-    fun verifySignature(publicKey: PublicKey, bytes: Bytes, signature: Bytes): Boolean
+    func verifySignature(publicKey: PublicKey, bytes: Bytes, signature: Bytes) -> Bool
 ```
 * verifyPublicKey()
-```kotlin
+```swift
     /**
-     * @return true if publicKey is a valid public key
+     - Returns: true if publicKey is a valid public key
      */
-    fun verifyPublicKey(publicKey: PublicKey): Boolean
+    func verifyPublicKey(publicKey: PublicKey) -> Bool
 ```
 * verifyAddress()
-```kotlin
+```swift
     /**
-     * Checks address for a valid by optional chainId and publicKey params
-     * If params non null it's will be checked.
-     * @param address a unique identifier of an account on the Waves blockchain
-     * @param chainId it's id of blockchain network 'W' for production and 'T' for test net
-     * @param publicKey
-     * @return true if address is a valid Waves address for optional chainId and publicKey
+     Checks address for a valid by optional chainId and publicKey params
+     If params non null it iss will be checked.
+     - Parameter: address a unique identifier of an account on the Waves blockchain
+     - Parameter: chainId it is id of blockchain network 'W' for production and 'T' for test net
+     - Parameter: publicKey
+     - Returns: true if address is a valid Waves address for optional chainId and publicKey
      */
-    fun verifyAddress(address: Address, chainId: String? = null, publicKey: PublicKey? = null): Boolean
+    func verifyAddress(address: Address, chainId: String?, publicKey: PublicKey?) -> Bool
 ```
