@@ -19,6 +19,7 @@
 * [Explorer Mainnet](https://wavesexplorer.com) – Waves platform transactions explorer
 * [Client Testnet](https://testnet.wavesplatform.com) – client for testing in copy of real Waves blockchain, it also called Test Net
 * [Explorer Testnet](https://wavesexplorer.com/testnet) – Waves platform transactions explorer
+* [Waves Ride IDE](https://ide.wavesplatform.com/)
 
 ## Testing
 You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from Faucet. And you can check any sent transactions on Wavesexplorer in Main or Test Net
