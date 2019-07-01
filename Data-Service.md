@@ -3,62 +3,57 @@ is a special Waves service for simple and convenient way to get data from Waves 
 The full list of the Data service methods is available at [Data Service Swagger](https://api.wavesplatform.com/v0/docs/#/)
 
 ## Methods list:
+### Alias Data micro-service:
 * alias()
-```kotlin
+```swift
     /**
-     * Get address for alias
+      Get address for alias
      */
-    @GET("v0/aliases/{alias}")
-    fun alias(@Path("alias") alias: String?): Observable<AliasDataResponse>
+    func alias(name: String) -> Observable<DataService.DTO.Alias>
 ```
 * aliases()
-```kotlin
+```swift
     /**
-     * Get a list of aliases for a given address
+      Get a list of aliases for a given address
      */
-    @GET("v0/aliases")
-    fun aliases(@Query("address") address: String?): Observable<AliasesResponse>
+    func list(address: String) -> Observable<[DataService.DTO.Alias]>
+```
+### Assets Data micro-service:
+asset()
+```swift
+    /**
+      Get asset info by asset ID
+      */
+    func asset(id: String) -> Observable<DataService.DTO.Asset>
 ```
 * assets()
 ```kotlin
     /**
-     * Get asset info by asset ID
+      Get a list of assets info from a list of IDs
      */
-    @GET("v0/assets")
-    fun assets(@Query("ids") ids: List<String?>): Observable<AssetsInfoResponse>
+    func assets(ids: [String]) -> Observable<[DataService.DTO.Asset]>
 ```
+### Pairs Price micro-service:
 * pairs()
-```kotlin
+```swift
     /**
-     * Get pair info by amount and price assets
+      Get pair info by amount and price assets
      */
-    @GET("v0/pairs/{amountAsset}/{priceAsset}")
-    fun pairs(@Path("amountAsset") amountAsset: String?,
-              @Path("priceAsset") priceAsset: String?): Observable<PairResponse>
+    func pairs(query: DataService.Query.PairsPrice) -> Observable<[DataService.DTO.PairPrice]>
 ```
+### Transactions micro-service:
 * transactionsExchange()
-```kotlin
+```swift
     /**
-     * Get a list of exchange transactions by applying filters
+      Get a list of exchange transactions by applying filters
      */
-    @GET("v0/transactions/exchange")
-    fun transactionsExchange(
-            @Query("amountAsset") amountAsset: String?,
-            @Query("priceAsset") priceAsset: String?,
-            @Query("limit") limit: Int
-    ): Observable<LastTradesResponse>
+    func transactionsExchange(query: DataService.Query.ExchangeFilters) -> Observable<[DataService.DTO.ExchangeTransaction]>
 ```
+### Candles micro-service:
 * candles()
-```kotlin
+```swift
     /**
-     * Get candles by amount and price assets. Maximum amount of candles in response – 1440.
+      Get candles by amount and price assets. Maximum amount of candles in response – 1440.
      */
-    @GET("candles/{amountAsset}/{priceAsset}")
-    fun candles(
-            @Path("amountAsset") amountAsset: String?,
-            @Path("priceAsset") priceAsset: String?,
-            @Query("interval") interval: String,
-            @Query("timeStart") timeStart: Long,
-            @Query("timeEnd") timeEnd: Long
-    ): Observable<CandlesResponse>
+    func candles(query: DataService.Query.CandleFilters) -> Observable<DataService.DTO.Chart>
 ```
