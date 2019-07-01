@@ -28,9 +28,9 @@ You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing yo
 
 Keep up with the latest news and articles, and find out all about events happening on the [Waves Platform](https://wavesplatform.com/).
 
+* [Waves Wiki](https://docs.wavesplatform.com/)
 * [Community Forum](https://forum.wavesplatform.com/)
 * [Community Portal](https://wavescommunity.com/)
-* [Waves Wiki](https://docs.wavesplatform.com/)
 * [Waves Blog](https://blog.wavesplatform.com/)
 * [Support](https://support.wavesplatform.com/)
 
