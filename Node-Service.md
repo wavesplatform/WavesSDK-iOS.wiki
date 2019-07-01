@@ -5,15 +5,14 @@ For users, it looks like a normal Internet service on client-server principle. E
 The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html)
 
 ## Methods list:
-# Transaction micro-service
-* broadcast() – IssueTransaction
+### Transaction micro-service
+* broadcast() – sends transaction request, that contains transaction body with type (like Transfer, Data, Invoke etc.)
 ```swift
     /**
       Broadcast transaction one of type = [0; 16]
      */
     public func broadcast(query: NodeService.Query.Broadcast) -> Observable<NodeService.DTO.Transaction> {
 ```
-
 * transactionsAddress()
 ```swift
     /**
@@ -23,9 +22,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
       */
     public func list(address: String, offset: Int, limit: Int) -> Observable<NodeService.DTO.TransactionContainers> {
 ```
-
-
-# Address micro-service
+### Address micro-service
 * addressBalance()
 ```swift
     /**
@@ -34,7 +31,6 @@ The full list of node methods is available at [Node Service Swagger](https://nod
      */
     public func addressBalance(address: String) -> Observable<NodeService.DTO.AddressBalance> {
 ```
-
 * scriptInfo()
 ```swift
     /**
@@ -43,7 +39,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
       */
     public func scriptInfo(address: String) -> Observable<NodeService.DTO.AddressScriptInfo> {
 ```
-# Assets micro-service
+### Assets micro-service
 * assetsBalances()
 ```swift
     /**
@@ -52,7 +48,6 @@ The full list of node methods is available at [Node Service Swagger](https://nod
       */
     public func assetsBalances(address: String) -> Observable<NodeService.DTO.AddressAssetsBalance> {
 ```
-
 * addressBalance()
 ```swift
     /**
@@ -61,7 +56,6 @@ The full list of node methods is available at [Node Service Swagger](https://nod
      */
     public func addressBalance(address: String) -> Observable<NodeService.DTO.AddressBalance> {
 ```
-
 * assetDetails()
 ```swift
     /**
@@ -71,7 +65,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
     @GET("/assets/details/{assetId}")
     fun assetDetails(@Path("assetId") assetId: String): Observable<AssetsDetailsResponse>
 ```
-# Blocks micro-service
+### Blocks micro-service
 * height()
 ```swift
     /**
@@ -80,7 +74,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
      */
     public func height(address: String) -> Observable<NodeService.DTO.Block> {
 ```
-# Leasing micro-service
+### Leasing micro-service
 * leasingActive()
 ```swift
     /**
@@ -89,7 +83,7 @@ The full list of node methods is available at [Node Service Swagger](https://nod
      */
     public func leasingActive(by address: String) -> Observable<[NodeService.DTO.LeaseTransaction]> {
 ```
-# Utils micro-service
+### Utils micro-service
 * utilsTime()
 ```swift
     /**
