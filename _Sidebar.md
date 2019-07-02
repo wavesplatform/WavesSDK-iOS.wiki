@@ -5,3 +5,4 @@
 #### [Matcher-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service)
 #### [Data-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service)
 #### [Node-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service)
+#### [iOS Easy Start](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Easy-start-with-WavesSDK-for-iOS)
