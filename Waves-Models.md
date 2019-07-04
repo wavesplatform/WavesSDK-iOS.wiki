@@ -42,8 +42,8 @@ public protocol BaseTransactionQueryProtocol {
 
     /**
      Determines the network where the transaction will be published to.
-     84 or T for test network,
-     87 or W for main network
+     T or 84 in bytes for test network,
+     W or 87 in for main network
      */
     var chainId: String { get }
 
@@ -78,127 +78,205 @@ public protocol BaseTransactionQueryProtocol {
 ```
 
 ### TransferTransaction – sends amount of asset on address
-```kotlin
-/**
- * Transfer transaction sends amount of asset on address.
- * It is used to transfer a specific amount of an asset (WAVES by default)
- * to the recipient (by address or alias).
- */
-class TransferTransaction(
+```swift
+public extension NodeService.DTO {
+
     /**
-     * Id of transferable asset in Waves blockchain, different for main and test net
+      Transfer transaction sends amount of asset on address.
+      It is used to transfer a specific amount of an asset (WAVES by default)
+      to the recipient (by address or alias).
      */
-    @SerializedName("assetId") var assetId: String,
-    /**
-     * Address or alias of Waves blockchain
-     */
-    @SerializedName("recipient") var recipient: String,
-    /**
-     * Amount of Waves in satoshi
-     */
-    @SerializedName("amount") var amount: Long,
-    /**
-     * Fee for transaction in satoshi
-     */
-    fee: Long,
-    /**
-     * Additional info [0,[MAX_ATTACHMENT_SIZE]] bytes of string encoded in Base58
-     */
-    @SerializedName("attachment") var attachment: String?,
-    /**
-     * Asset id instead Waves for transaction commission withdrawal
-     */
-    @SerializedName("feeAssetId") var feeAssetId: String = ""
-) : BaseTransaction(TRANSFER) {
+    struct TransferTransaction: Decodable {
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let version: Int
+        public let height: Int64?
+
+        public let signature: String?
+        public let proofs: [String]?
+
+        /**
+          Address or alias of Waves blockchain
+         */
+        public let recipient: String
+
+        /**
+          Id of transferable asset in Waves blockchain, different for main and test net
+         */
+        public let assetId: String?
+
+        /**
+          Asset id instead Waves for transaction commission withdrawal
+         */
+        public let feeAssetId: String?
+
+        /**
+          Amount of asset in satoshi
+         */
+        public let amount: Int64
+
+        /**
+          Additional info [0,140] bytes of string
+         */
+        public let attachment: String?
+    }
+}
 ```
 
 ### DataTransaction – stores data in account data storage of the blockchain
-```kotlin
-/**
- * The data transaction stores data in account data storage of the blockchain.
- *
- * The storage contains data recorded using a data transaction or an invoke script transaction.
- * The maximum length of the data array is 100 elements.
- * The maximum size of the data array is 140 kilobytes.
- * Each element of the data array is an object that has 3 fields: key, type, value.
- * The array of data cannot contain two elements with the same key field.
- *
- * Fee depends of data transaction length (0.001 per 1kb)
- */
-class DataTransaction(
-        /**
-         * Data as JSON-string as byte array
-         * The value of the key field is a UTF-8 encoded string
-         * of length from 1 to 100 characters inclusive.
-         * It can be of four types - integer(0), boolean(1), binary array(2) and string(3).
-         * The size of value field can be from 0 to 65025 bytes.
-         * Example:
-         * "data": [
-         *      {"key": "int", "type": "integer", "value": 24},
-         *      {"key": "bool", "type": "boolean", "value": true},
-         *      {"key": "blob", "type": "binary", "value": "base64:BzWHaQU="}
-         *      {"key": "My poem", "type": "string", "value": "Oh waves!"}
-         * ],
-         */
-        @SerializedName("data") var data: List<Data> = mutableListOf())
-    : BaseTransaction(DATA) {
+```swift
+public extension NodeService.DTO {
 
-    
     /**
-     * Data transaction a entity type.
+     The Data transaction stores data in account data storage of the blockchain.
+     
+     The storage contains data recorded using a data transaction or an invoke script transaction.
+     The maximum length of the data array is 100 elements.
+     The maximum size of the data array is 140 kilobytes.
+     Each element of the data array is an object that has 3 fields: key, type, value.
+     The array of data cannot contain two elements with the same key field.
+     
+     Fee depends of data transaction length (0.001 per 1kb)
      */
-    class Data(
-        /**
-         * Data transaction key
-         */
-        @SerializedName("key")
-        var key: String?,
+    struct DataTransaction: Decodable {
 
         /**
-         * Data transaction type can be only "string", "boolean", "integer", "binary"
+          Data of Data transaction
          */
-        @SerializedName("type")
-        var type: String?,
+        public struct Data: Decodable {
 
+            public enum Value {
+                case bool(Bool)
+                case integer(Int)
+                case string(String)
+                case binary(String)
+            }
+
+            /**
+              Key of data of Data transaction
+             */
+            public let key: String
+            
+            /**
+              Type of data of the Data transaction type can be only "string", "boolean", "integer", "binary"
+              */
+            public let type: String
+            
+            /**
+              Data transaction value can be one of four types:
+              [Long] for integer(0),
+              [Boolean] for boolean(1),
+              [String] for binary(2) You can use "base64:binaryString" and just "binaryString".
+              and [String] string(3).
+              Can't be empty string
+            */
+            public let value: Value
+        }
+
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let height: Int64?
+        public let version: Int
+
+        public let proofs: [String]?
+        
         /**
-         * Data transaction value can be one of four types:
-         * [Long] for integer(0),
-         * [Boolean] for boolean(1),
-         * [String] for binary(2)
-         * and [String] string(3). You can use "base64:binaryString" and just "binaryString". Can't be empty string
+          Data as JSON-string as byte array
+          The value of the key field is a UTF-8 encoded string
+          of length from 1 to 100 characters inclusive.
+          It can be of four types - integer(0), boolean(1), binary array(2) and string(3).
+          The size of value field can be from 0 to 65025 bytes.
+          Example:
+          "data": [
+               {"key": "int", "type": "integer", "value": 24},
+               {"key": "bool", "type": "boolean", "value": true},
+               {"key": "blob", "type": "binary", "value": "base64:BzWHaQU="}
+               {"key": "My poem", "type": "string", "value": "Oh waves!"}
+          ],
          */
-        @SerializedName("value")
-        var value: Any?) : Parcelable {
+        public let data: [Data]
+     }
+}
 ```
 
 ### InvokeScriptTransaction – invokes functions of the dApp script
-```kotlin
-/***
- * Invoke script transaction is a transaction that invokes functions of the dApp script.
- * dApp contains compiled functions  developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
- * You can invoke one of them by name with some arguments.
- */
-class InvokeScriptTransaction(
+```swift
+extension NodeService.DTO {
+
     /**
-     * Asset id instead Waves for transaction commission withdrawal
+      Invoke script transaction is a transaction that invokes functions of the dApp script.
+      dApp contains compiled functions  developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
+      You can invoke one of them by name with some arguments.
      */
-    @SerializedName("feeAssetId") var feeAssetId: String? = null,
-    /**
-     * dApp – address or alias of contract with function on RIDE language
-     */
-    @SerializedName("dApp") var dApp: String,
-    /**
-     * Function name in dApp with array of arguments
-     */
-    @SerializedName("call") var call: Call? = null,
-    /**
-     * Payment for function of dApp. Now it works with only one payment.
-     */
-    @SerializedName("payment") var payment: List<Payment> = mutableListOf()
-) : BaseTransaction(SCRIPT_INVOCATION) {
+    public struct InvokeScriptTransaction: Decodable {
+        
+        public struct Call: Decodable {
+            
+            public struct Args: Decodable {
+                public enum Value {
+                    case bool(Bool)
+                    case integer(Int)
+                    case string(String)
+                    case binary(String)
+                }
+                
+                public let type: String
+                public let value: Value
+            }
+            
+            public let function: String
+            public let args: [Args]
+        }
+        
+        public struct Payment: Decodable {
+            public let amount: Int64
+            public let assetId: String?
+        }
+        
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+
+        public let timestamp: Date
+        public let proofs: [String]?
+        public let version: Int
+
+        public let height: Int64?
+
+        /**
+          Asset id instead Waves for transaction commission withdrawal
+         */
+        public let feeAssetId: String?
+
+        /**
+          dApp – address or alias of contract with function on RIDE language
+         */
+        public let dApp: String
+
+        /**
+          Function name in dApp with array of arguments
+         */
+        public let call: Call?
+
+        /**
+          Payments for function of dApp. Now it works with only one payment.
+         */
+        public let payment: [Payment]
+    }
+}
 ```
 InvokeScriptTransaction parameters:
-```kotlin
+```swift
     /**
      * Payment for function of dApp. Now it works with only one payment.
      */
@@ -251,290 +329,478 @@ InvokeScriptTransaction parameters:
 ```
 
 ### AliasTransaction – creates short readable alias for address
+```swift
+public extension NodeService.DTO {
 
-```kotlin
-class AliasTransaction(
+    /**
+     The Alias transaction creates short readable alias for address
+     */
+    struct AliasTransaction: Decodable {
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let version: Int
+        public let height: Int64?
+        public let signature: String?
+        public let proofs: [String]?
+
         /**
-         * Alias, short name for address in Waves blockchain.
-         * Alias bytes must be in [4;30]
-         * Alphabet: -.0123456789@_abcdefghijklmnopqrstuvwxyz
+          Alias, short name for address in Waves blockchain.
+          Alias bytes must be in [4;30]
+          Alphabet: -.0123456789@_abcdefghijklmnopqrstuvwxyz
          */
-        @SerializedName("alias") var alias: String = "")
-    : BaseTransaction(CREATE_ALIAS)
+        public let alias: String
+    }
+}
 ```
 ### BurnTransaction – irreversible deletes amount of some asset. It's impossible to burn WAVES with the burn transaction.
 
-```kotlin
-class BurnTransaction(
+```swift
+public extension NodeService.DTO {
+
+    /**
+      The Burn transaction irreversible deletes amount of some asset
+      It's impossible to burn WAVES with the burn transaction.
+     */
+    struct BurnTransaction: Decodable {
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let version: Int
+        public let height: Int64?
+        public let signature: String?
+        public let proofs: [String]?
+        public let chainId: Int?
+
         /**
-         * Id of burnable asset in Waves blockchain, different for main and test net
-         */
-        @SerializedName("assetId") val assetId: String,
+          Id of burnable asset in Waves blockchain, different for main and test net
+          */
+        public let assetId: String
         /**
-         * Amount of asset to burn in satoshi
-         */
-        @SerializedName("quantity") var quantity: Long) : BaseTransaction(BURN) {
+          Amount of asset to burn in satoshi
+          */
+        public let amount: Int64
+    }
+}
 ```
 ### IssueTransaction – add a new asset in blockchain
-```kotlin
-/**
- * Issue transaction add a new asset in blockchain.
- *
- * Issue transaction is used to give the user the possibility to issue his/her own tokens
- * on Waves blockchain. The user can define the exact amount of the issued tokens
- * and he can reissue more tokens later by enabling the reissuable flag (1- true).
- *
- * Script can be developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
- */
-class IssueTransaction(
+```swift
+public extension NodeService.DTO {
+
     /**
-     * Name of your new asset byte length must be in [[MIN_ASSET_NAME_LENGTH],[MAX_ASSET_NAME_LENGTH]]
+      The Issue transaction add a new asset in blockchain.
+     
+      Issue transaction is used to give the user the possibility to issue his/her own tokens
+      on Waves blockchain. The user can define the exact amount of the issued tokens
+      and he can reissue more tokens later by enabling the reissuable flag (1- true).
+     
+      Script can be developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
      */
-    @SerializedName("name") val name: String,
-    /**
-     * Description of your new asset byte length must be in [0;[MAX_DESCRIPTION_LENGTH]]
-     */
-    @SerializedName("description") val description: String = "",
-    /**
-     * Quantity defines the total tokens supply that your asset will contain.
-     */
-    @SerializedName("quantity") val quantity: Long,
-    /**
-     * Decimals defines the number of decimals that your asset token will be divided in.
-     * Max decimals is [MAX_DECIMALS]
-     */
-    @SerializedName("decimals") val decimals: Byte,
-    /**
-     * Reissuability allows for additional tokens creation that will be added
-     * to the total token supply of asset.
-     * A non-reissuable asset will be permanently limited to the total token supply
-     * defined during the transaction.
-     */
-    @SerializedName("reissuable") val reissuable: Boolean,
-    /**
-     * A Smart Asset is an asset with an attached script that places conditions
-     * on every transaction made for the token in question.
-     * Each validation of a transaction by a Smart Asset's script increases the transaction fee
-     * by 0.004 WAVES. For example,
-     *
-     * if a regular tx is made for a Smart Asset, the cost is 0.001 + 0.004 = 0.005 WAVES.
-     * If an exchange transaction is made, the cost is 0.003 + 0.004 = 0.007 WAVES.
-     *
-     * Null - issue without script.
-     *
-     * You can update it later only if here in issue script != null.
-     * You can't update later if set script == null now
-     *
-     * You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64"
-     * Can't be empty string
-     */
-    @SerializedName("script") val script: String? = null
-) : BaseTransaction(ISSUE) {
+    struct IssueTransaction: Decodable {
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let version: Int
+        public let height: Int64?       
+        public let signature: String?
+        public let proofs: [String]?
+        public let assetId: String
+        
+        /**
+          Name of your new asset byte length must be in [4,16]
+         */
+        public let name: String
+        
+        /**
+          Quantity defines the total tokens supply that your asset will contain.
+         */
+        public let quantity: Int64
+        
+        /**
+          Reissuability allows for additional tokens creation that will be added
+          to the total token supply of asset.
+          A non-reissuable asset will be permanently limited to the total token supply
+          defined during the transaction.
+         */
+        public let reissuable: Bool
+        
+        /**
+          Decimals defines the number of decimals that your asset token will be divided in.
+          Max decimals is 8
+         */
+        public let decimals: Int
+        
+        /**
+          Description of your new asset byte length must be in [0;1000]
+         */
+        public let description: String
+        
+        /**
+          A Smart Asset is an asset with an attached script that places conditions
+          on every transaction made for the token in question.
+          Each validation of a transaction by a Smart Asset's script increases the transaction fee
+          by 0.004 WAVES. For example,
+
+          if a regular tx is made for a Smart Asset, the cost is 0.001 + 0.004 = 0.005 WAVES.
+          If an exchange transaction is made, the cost is 0.003 + 0.004 = 0.007 WAVES.
+
+          Null - issue without script.
+
+          You can update it later only if here in issue script != null.
+          You can't update later if set script == null now
+
+          You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64"
+          Can't be empty string
+         */
+        public let script: String?
+    }
+}
 ```
 ### LeaseCancelTransaction – cancel leasing transaction
-```kotlin
-/**
- * The cancel leasing transaction reverse [LeaseTransaction].
- * Lease cancel transaction is used to to cancel
- * and discontinue the WAVES leasing process to a Waves node.
- */
-class LeaseCancelTransaction(
+```swift
+public extension NodeService.DTO {
+
+    /**
+      The Cancel leasing transaction reverse [LeaseTransaction].
+      Lease cancel transaction is used to to cancel
+      and discontinue the WAVES leasing process to a Waves node.
+     */
+    struct LeaseCancelTransaction: Decodable {
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let version: Int
+        public let height: Int64?
+        public let signature: String?
+        public let proofs: [String]?
+        public let chainId: Int?
         /**
-         * Id of Leasing Transaction to cancel
+          Id of Leasing Transaction to cancel
          */
-        @SerializedName("leaseId") var leaseId: String = "")
-    : BaseTransaction(CANCEL_LEASING) {
+        public let leaseId: String
+        public let lease: NodeService.DTO.LeaseTransaction?
+    }
+}
 ```
 ### LeaseTransaction – leases amount of Waves to node operator
-```kotlin
-/**
- * The transaction leases amount of Waves to node operator.
- * it can be address or alias by Proof-of-Stake consensus. It will perform at non-node address.
- * You always can reverse the any leased amount by [LeaseCancelTransaction]
- */
-@Parcelize
-class LeaseTransaction(
+```swift
+public extension NodeService.DTO {
+
+    /**
+      The Leasing transaction leases amount of Waves to node operator.
+      it can be address or alias by Proof-of-Stake consensus. It will perform at non-node address.
+      You always can reverse the any leased amount by [LeaseCancelTransaction]
+     */
+    struct LeaseTransaction: Decodable {
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let version: Int
+        public let height: Int64?
+        public let signature: String?
+        public let proofs: [String]?
+        
         /**
-         * Address or alias of Waves blockchain to lease
+          Amount to lease of Waves in satoshi
          */
-        @SerializedName("recipient") var recipient: String,
+        public let amount: Int64
+        
         /**
-         * Amount to lease of Waves in satoshi
+          Address or alias of Waves blockchain to lease
          */
-        @SerializedName("amount") var amount: Long)
-    : BaseTransaction(CREATE_LEASING), Parcelable {
+        public let recipient: String
+    }
+}
 ```
 ### MassTransferTransaction – sends a lot of transactions of asset for recipients set
-```kotlin
-/**
- * Mass-Transfer transaction sends a lot of transactions of asset for recipients set
- *
- * Transfer transaction is used to combine several ordinary transfer transactions
- * that share single sender and asset ID (it has a list of recipients,
- * and an amount to be transferred to each recipient).
- * The maximum number of recipients in a single transaction is 100.
- *
- * The transfers to self are allowed, as well as zero valued transfers.
- * In the recipients list, a recipient can occur several times, this is not considered an error.
- *
- * Fee depends of mass transactions count
- * 0.001 + 0.0005 × N, N is the number of transfers inside of a transaction
- */
-class MassTransferTransaction(
+```swift
+public extension NodeService.DTO {
+
+    /**
+      The Mass-Transfer transaction sends a lot of transactions of asset for recipients set
+
+      Transfer transaction is used to combine several ordinary transfer transactions
+      that share single sender and asset ID (it has a list of recipients,
+      and an amount to be transferred to each recipient).
+      The maximum number of recipients in a single transaction is 100.
+
+      The transfers to self are allowed, as well as zero valued transfers.
+      In the recipients list, a recipient can occur several times, this is not considered an error.
+
+      Fee depends of mass transactions count
+      0.001 + 0.0005 × N, N is the number of transfers inside of a transaction
+     */
+    struct MassTransferTransaction: Decodable {
+
         /**
-         * Id of transferable asset in Waves blockchain, different for main and test net
+          * The item of the Mass-transfer transaction
          */
-        @SerializedName("assetId") var assetId: String?,
+        public struct Transfer: Decodable {
+            /**
+              Address or alias of Waves blockchain
+             */
+            public let recipient: String
+
+            /**
+              Amount of asset in satoshi
+              */
+            public let amount: Int64
+        }
+
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let version: Int
+        public let height: Int64?
+        public let proofs: [String]?
+
         /**
-         * Additional info in Base58 converted string
-         * [0,[MAX_ATTACHMENT_SIZE]] bytes of string encoded in Base58
+          Id of transferable asset in Waves blockchain, different for main and test net
          */
-        @SerializedName("attachment") var attachment: String,
+        public let assetId: String?
+
         /**
-         * Collection of recipients with amount each
+          Additional info in Base58 converted string
+          [0,140] bytes of string encoded in Base58
          */
-        @SerializedName("transfers") var transfers: List<Transfer> = mutableListOf())
-    : BaseTransaction(MASS_TRANSFER) {
+        public let attachment: String
+
+        /**
+          Not necessary
+         */
+        public let transferCount: Int
+
+        /**
+          Not necessary
+         */
+        public let totalAmount: Int64
+
+        /**
+          Collection of recipients with amount each
+         */
+        public let transfers: [Transfer]
+    }
+}
 ```
 ### ReissueTransaction – used to give the ability to reissue more tokens of an asset
-```kotlin
-/**
- * Reissue transaction is used to give the ability to reissue more tokens of an asset
- * by specifying the amount and the asset id. Only quantity and reissuable can be new values
- */
-class ReissueTransaction(
+```swift
+public extension NodeService.DTO {
+
+    /**
+      The Reissue transaction is used to give the ability to reissue more tokens of an asset
+      by specifying the amount and the asset id. Only quantity and reissuable can be new values
+     */
+    struct ReissueTransaction: Decodable {
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let version: Int
+        public let height: Int64?
+        public let signature: String?
+        public let proofs: [String]?
+        public let chainId: Int?
+        
         /**
-         * Id of asset that should be changed
+          Id of asset that should be changed
          */
-        @SerializedName("assetId") val assetId: String,
+        public let assetId: String
         /**
-         * Quantity defines the total tokens supply that your asset will contain
+          Quantity defines the total tokens supply that your asset will contain
          */
-        @SerializedName("quantity") val quantity: Long,
+        public let quantity: Int64
         /**
-         * Reissuability allows for additional tokens creation that will be added
-         * to the total token supply of asset.
-         * A non-reissuable asset will be permanently limited to the total token supply
-         * defined during the transaction.
+          Reissuability allows for additional tokens creation that will be added
+          to the total token supply of asset.
+          A non-reissuable asset will be permanently limited to the total token supply
+          defined during the transaction.
          */
-        @SerializedName("reissuable") val reissuable: Boolean) : BaseTransaction(REISSUE) {
+        public let reissuable: Bool
+    }
+}
 ```
 ### SetAssetScriptTransaction – set script to account
-```kotlin
-/**
- * Set asset script transaction (set script to asset)
- *
- * You can only update script of asset, that was issued before by [IssueTransaction]
- *
- * An asset script is a script that is attached to an asset with a set asset script transaction.
- * An asset with the attached script is called a smart asset.
- * You can attach a script to an asset only during the creation of the asset.
- * Script can be developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
- *
- * Smart assets are unique virtual currency tokens that may represent a tangible real-world asset,
- * or a non-tangible ownership that can be purchased, sold, or exchanged as defined
- * by the rules of a script on the Waves blockchain network.
- *
- * Only the issuer of that asset can change the asset's script.
- */
-class SetAssetScriptTransaction(
+```swift
+public extension NodeService.DTO {
+
     /**
-     * Selected for script asset Id
+      Set asset script transaction (set script to asset)
+
+      You can only update script of asset, that was issued before by [IssueTransaction]
+
+      An asset script is a script that is attached to an asset with a set asset script transaction.
+      An asset with the attached script is called a smart asset.
+      You can attach a script to an asset only during the creation of the asset.
+      Script can be developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
+
+      Smart assets are unique virtual currency tokens that may represent a tangible real-world asset,
+      or a non-tangible ownership that can be purchased, sold, or exchanged as defined
+      by the rules of a script on the Waves blockchain network.
+
+      Only the issuer of that asset can change the asset's script.
      */
-    @SerializedName("assetId") var assetId: String,
-    /**
-     * Base64 binary string with Waves Ride script
-     * You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64".
-     * Can't be empty string
-     */
-    @SerializedName("script") var script: String
-) : BaseTransaction(ASSET_SCRIPT) {
+    struct AssetScriptTransaction: Decodable {
+
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let height: Int64?
+        public let signature: String?
+        public let proofs: [String]?
+        public let chainId: Int?
+        public let version: Int
+        
+        /**
+          Selected for script asset Id
+          */
+        public let assetId: String
+        
+        /**
+          Base64 binary string with Waves Ride script
+          You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64".
+          Can't be empty string
+         */
+        public let script: String?
+    }
+}
 ```
 ### SetScriptTransaction – set script to account
-```kotlin
-/**
- * Script transactions (set script to account) allow you to extend the available functionality
- * of the standard Waves application. One of the uses of script transaction
- * is creating a multi-signature wallet. Script can be developed
- * with [Waves Ride IDE]({https://ide.wavesplatform.com/)
- *
- * An account with the attached script is called a smart account.
- *
- * You can also cancel the active script transaction. You must send transaction with null script.
- *
- * Before you start, please keep in mind.
- * We do not recommend you submit script transactions unless you are an experienced user.
- *
- * !!! Errors can lead to permanent loss of access to your account.
- *
- * Set script transaction is used to setup an smart account,
- * The account needs to issue Set script transaction which contains the predicate.
- * Upon success, every outgoing transaction will be validated not by the default mechanism
- * of signature validation, but according to the predicate logic.
- *
- * Account script can be changed or cleared if the script installed allows
- * the new set script transaction to process. The set script transaction can be changed
- * by another set script transaction call unless it’s prohibited by a previous set script.
- */
-class SetScriptTransaction(
+```swift
+public extension NodeService.DTO {
+
     /**
-     * Base64 binary string with Waves Ride script
-     * Null for cancel script. Watch out about commissions on set and cancel script
-     * You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64".
-     * Can't be empty string
+      Script transactions (set script to account) allow you to extend the available functionality
+      of the standard Waves application. One of the uses of script transaction
+      is creating a multi-signature wallet. Script can be developed
+      with [Waves Ride IDE]({https://ide.wavesplatform.com/)
+
+      An account with the attached script is called a smart account.
+
+      You can also cancel the active script transaction. You must send transaction with null script.
+
+      Before you start, please keep in mind.
+      We do not recommend you submit script transactions unless you are an experienced user.
+
+      !!! Errors can lead to permanent loss of access to your account.
+
+      Set script transaction is used to setup an smart account,
+      The account needs to issue Set script transaction which contains the predicate.
+      Upon success, every outgoing transaction will be validated not by the default mechanism
+      of signature validation, but according to the predicate logic.
+
+      Account script can be changed or cleared if the script installed allows
+      the new set script transaction to process. The set script transaction can be changed
+      by another set script transaction call unless it’s prohibited by a previous set script.
      */
-    @SerializedName("script") var script: String? = null
-) : BaseTransaction(ADDRESS_SCRIPT) {
+    struct ScriptTransaction: Decodable {
+
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let height: Int64?
+        public let signature: String?
+        public let proofs: [String]?
+        public let chainId: Int?
+        public let version: Int
+        /**
+          Base64 binary string with Waves Ride script
+          Null for cancel script. Watch out about commissions on set and cancel script
+          You can use "base64:compiledScriptStringInBase64" and just "compiledScriptStringInBase64".
+          Can't be empty string
+         */
+        public let script: String?
+    }
+}
 ```
 ### SponsorshipTransaction – moves Waves-fees for selected asset for all transfer transactions to your account
-```kotlin
-/**
- * Sponsorship transaction (or is Autonomous Assets)
- * moves Waves-fees for selected asset for all transfer transactions
- * to your account.
- *
- * Sponsorship transaction is used to set a transaction fee nominated in an asset.
- * However, node owners need to explicitly allow transaction fees in the asset
- * by manually editing node configuration file.
- * Otherwise, node won't be able to mine a block with these transactions.
- *
- * The sponsorship could be set for an asset. In this case miner will receive fee in waves
- * for the processing of transactions, the fee of which is nominated in sponsored asset.
- *
- * After this transaction is confirmed, it becomes possible to use this asset
- * as a fee (automatically for all miners). When transaction with fee in sponsored fee
- * asset appears any miner just puts it to forged block.
- * Instead of just transferring fee asset to miner's balance blockchain does a bit different thing:
- * It automatically moves fee asset to sponsor's (issuer's) account
- * and transfers standard transaction cost in WAVES from sponsor's to miner's accounts.
- * In fact two miners will receive these WAVES because of NG 40/60 fee distributions.
- *
- * Example:
- * I issue my own asset - Super Coin. I want others to use super coin as a fee.
- * I create SponsorshipTransaction(asset="Super Coin's id", sponsored=true, transactionFee=0.1).
- * Then I put 100 waves to my account. Now anyone can create Transfer transaction
- * with 0.1 super coin as a fee. Someone creates transaction with fee = 0.1 super coin,
- * as a result I get 0.1 super coin on my account, and miners get 0.001 waves from my account.
- * Since I have 100 waves, users can do 100000 transaction until
- * the deposit will be fully transferred to miners,
- * at this moment I will have 10000 super coins from fees.
- * When deposit is gone no new transactions with super coin fees can be made.
- *
- * Only the issuer of an asset can set up sponsorship.
- * The sponsorship is set by giving the rate at which fee in an asset is converted to Waves.
- *
- * For cancel send with minSponsoredAssetFee == 0
- */
-class SponsorshipTransaction(
+```swift
+public extension NodeService.DTO {
+
+    /**
+      Sponsorship transaction (or is Autonomous Assets)
+      moves Waves-fees for selected asset for all transfer transactions
+      to your account.
+
+      Sponsorship transaction is used to set a transaction fee nominated in an asset.
+      However, node owners need to explicitly allow transaction fees in the asset
+      by manually editing node configuration file.
+      Otherwise, node won't be able to mine a block with these transactions.
+
+      The sponsorship could be set for an asset. In this case miner will receive fee in waves
+      for the processing of transactions, the fee of which is nominated in sponsored asset.
+
+      After this transaction is confirmed, it becomes possible to use this asset
+      as a fee (automatically for all miners). When transaction with fee in sponsored fee
+      asset appears any miner just puts it to forged block.
+      Instead of just transferring fee asset to miner's balance blockchain does a bit different thing:
+      It automatically moves fee asset to sponsor's (issuer's) account
+      and transfers standard transaction cost in WAVES from sponsor's to miner's accounts.
+      In fact two miners will receive these WAVES because of NG 40/60 fee distributions.
+
+      Example:
+      I issue my own asset - Super Coin. I want others to use super coin as a fee.
+      I create SponsorshipTransaction(asset="Super Coin's id", sponsored=true, transactionFee=0.1).
+      Then I put 100 waves to my account. Now anyone can create Transfer transaction
+      with 0.1 super coin as a fee. Someone creates transaction with fee = 0.1 super coin,
+      as a result I get 0.1 super coin on my account, and miners get 0.001 waves from my account.
+      Since I have 100 waves, users can do 100000 transaction until
+      the deposit will be fully transferred to miners,
+      at this moment I will have 10000 super coins from fees.
+      When deposit is gone no new transactions with super coin fees can be made.
+
+      Only the issuer of an asset can set up sponsorship.
+      The sponsorship is set by giving the rate at which fee in an asset is converted to Waves.
+
+      For cancel send with minSponsoredAssetFee == 0
+     */
+    struct SponsorshipTransaction: Decodable {
+
+        public let type: Int
+        public let id: String
+        public let sender: String
+        public let senderPublicKey: String
+        public let fee: Int64
+        public let timestamp: Date
+        public let height: Int64?
+        public let signature: String?
+        public let proofs: [String]?
+        public let version: Int
         /**
-         * Selected asset Id
+          Selected your asset Id for sponsorship
          */
-        @SerializedName("assetId") var assetId: String,
+        public let assetId: String
         /**
-         * Min sponsored asset fee. If "0" Sponsorship will be cancelled
+          Min sponsored asset fee. If "0" Sponsorship will be cancelled
          */
-        @SerializedName("minSponsoredAssetFee") var minSponsoredAssetFee: Long?)
-    : BaseTransaction(SPONSORSHIP) {
+        public let minSponsoredAssetFee: Int64?
+    }
+}
 ```
 ### _ExchangeTransaction_ – Will available later! Matches a sell and buy orders
 
