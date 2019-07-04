@@ -112,6 +112,7 @@ extension AssetListViewController: UITableViewDataSource {
     }
 }
 ```
+You can change service to [Data](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service), [Matcher](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) or [Node](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service)
 
 4. Signing and sending a transaction:
 ```swift
@@ -155,8 +156,10 @@ func sendTransaction() {
         .disposed(by: disposeBag)
 }
 ```
-5. You can find your transaction in [Explorer](https://wavesexplorer.com) by id.
+Other examples of transactions available [here](https://github.com/wavesplatform/WavesSDK-iOS/blob/develop/WavesSDKTests/WavesServicesBroadcastTransactionsTest.swift) in tests
 
-6. You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from Faucet. And you can check any sent transactions on Wavesexplorer in Main or Test Net
+5. You can find your transaction in [Explorer](https://wavesexplorer.com) by txId.
+
+6. You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from [Faucet](https://wavesexplorer.com/testnet/faucet). And you can check any sent transactions on Wavesexplorer in Main or Test Net
 
 7. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
