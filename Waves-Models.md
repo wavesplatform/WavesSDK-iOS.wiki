@@ -28,7 +28,7 @@ enum TransactionType: Int8 {
 ```
 ### Common transaction parameters.
 ```swift
-    public protocol BaseTransactionQueryProtocol {
+public protocol BaseTransactionQueryProtocol {
     /**
       ID of the transaction type. Correct values in [1; 16]
      */
