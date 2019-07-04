@@ -210,16 +210,21 @@ public extension NodeService.DTO {
 ### InvokeScriptTransaction – invokes functions of the dApp script
 ```swift
 extension NodeService.DTO {
-
     /**
       Invoke script transaction is a transaction that invokes functions of the dApp script.
       dApp contains compiled functions  developed with [Waves Ride IDE]({https://ide.wavesplatform.com/)
       You can invoke one of them by name with some arguments.
      */
     public struct InvokeScriptTransaction: Decodable {
-        
+
+        /**
+          Call the function from dApp (address or alias) with typed arguments
+         */
         public struct Call: Decodable {
-            
+
+            /**
+              Arguments for the function call
+             */
             public struct Args: Decodable {
                 public enum Value {
                     case bool(Bool)
@@ -231,13 +236,29 @@ extension NodeService.DTO {
                 public let type: String
                 public let value: Value
             }
-            
+
+            /**
+              Function unique name
+              */
             public let function: String
+
+            /**
+              List of arguments
+              */
             public let args: [Args]
         }
-        
+
+        /**
+          Payment for function of dApp. Now it works with only one payment.
+         */
         public struct Payment: Decodable {
+            /**
+              Amount in satoshi
+             */
             public let amount: Int64
+            /**
+              Asset Id in Waves blockchain
+             */
             public let assetId: String?
         }
         
@@ -274,58 +295,6 @@ extension NodeService.DTO {
         public let payment: [Payment]
     }
 }
-```
-InvokeScriptTransaction parameters:
-```swift
-    /**
-     * Payment for function of dApp. Now it works with only one payment.
-     */
-    @Parcelize
-    class Payment(
-        /**
-         * Amount in satoshi
-         */
-        @SerializedName("amount") var amount: Long,
-        /**
-         * Asset Id in Waves blockchain
-         */
-        @SerializedName("assetId") var assetId: String? = null
-    ) : Parcelable
-
-    /**
-     * Call the function from dApp (address or alias) with typed arguments
-     */
-    @Parcelize
-    class Call(
-        /**
-         * Function unique name
-         */
-        @SerializedName("function") var function: String,
-        /**
-         * List of arguments
-         */
-        @SerializedName("args") var args: List<Arg> = mutableListOf()
-    ) : Parcelable
-
-    /**
-     * Arguments for the [Call.function] in [Call]
-     */
-    class Arg(
-        /**
-         * Type can be of four types - integer(0), boolean(1), binary(2) and string(3).
-         */
-        @SerializedName("type") var type: String?,
-        /**
-         * Argument value can be one of four types:
-         * [Long] for integer(0),
-         * [Boolean] for boolean(1),
-         * [String] for binary(2)
-         * and [String] string(3). You can use "base64:binaryString" and just "binaryString". Can't be empty string
-         *
-         * And it depends on type.
-         */
-        @SerializedName("value") var value: Any?
-    ) : Parcelable {
 ```
 
 ### AliasTransaction – creates short readable alias for address
