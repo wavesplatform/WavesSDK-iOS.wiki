@@ -780,83 +780,112 @@ public extension NodeService.DTO {
 Find full methods list of the Matcher available in [Matcher-Service](https://github.com/wavesplatform/WavesSDK-android/wiki/Matcher-Service)
 
 * CreateOrderRequest – create a order to DEX-matcher, decentralized exchange of Waves
-```kotlin
+```swift
 /**
- * Create Order Request to DEX-matcher, decentralized exchange of Waves.
- * It collects orders from users who created CreateOrderRequest,
- * matches and sends it to blockchain it by Exchange transactions.
- */
-data class CreateOrderRequest(
+      Create Order Request to DEX-matcher, decentralized exchange of Waves.
+      It collects orders from users who created CreateOrderRequest,
+      matches and sends it to blockchain it by Exchange transactions.
+     */
+    struct CreateOrder {
+        
+        public enum OrderType: String {
+            case sell
+            case buy
+        }
+        
+        public struct AssetPair {
+            public let amountAssetId: String
+            public let priceAssetId: String
+            
+            internal var paramenters: [String : String] {
+                return [Constants.amountAsset : amountAssetId.normalizeWavesAssetId,
+                        Constants.priceAsset : priceAssetId.normalizeWavesAssetId]
+            }
+            
+            public init(amountAssetId: String,
+                        priceAssetId: String) {
+                self.amountAssetId = amountAssetId
+                self.priceAssetId = priceAssetId
+            }
+        }
+
         /**
-         * Matcher Public Key, available in MatcherService.matcherPublicKey() for DEX
+          Matcher Public Key, available in MatcherService.matcherPublicKey() for DEX
          */
-        @SerializedName("matcherPublicKey") var matcherPublicKey: String = "",
+        public let matcherPublicKey: String
+
         /**
-         * Account public key of the sender in Base58
+          Account public key of the sender in Base58
          */
-        @SerializedName("senderPublicKey") var senderPublicKey: String = "",
+        public let senderPublicKey: String
+
         /**
-         * Exchangeable pair. We sell or buy always amount asset and we always give price asset
+          Exchangeable pair. We sell or buy always amount asset and we always give price asset
          */
-        @SerializedName("assetPair") var assetPair: OrderBookResponse.PairResponse = OrderBookResponse.PairResponse(),
+        public let assetPair: AssetPair
+
         /**
-         * Order type buy(0) or sell(1)
+          Amount of asset in satoshi
          */
-        @SerializedName("orderType") var orderType: Int = 0,
+        public let amount: Int64
+
         /**
-         * Price for amount
+          Price for amount
          */
-        @SerializedName("price") var price: Long = 0L,
+        public let price: Int64
+
         /**
-         * Amount of Waves in satoshi
+          Order type "buy" or "sell"
          */
-        @SerializedName("amount") var amount: Long = 0L,
+        public let orderType: OrderType
+
         /**
-         * Unix time of sending of transaction to blockchain
+          Amount matcher fee of Waves in satoshi
          */
-        @SerializedName("timestamp") var timestamp: Long = WavesSdk.getEnvironment().getTime(),
+        public let matcherFee: Int64
+
         /**
-         * Unix time of expiration of transaction
+          Unix time of sending of transaction to blockchain, must be in current time +/- half of hour
          */
-        @SerializedName("expiration") var expiration: Long = 0L,
+        public let timestamp: Int64
+        
         /**
-         * Amount matcher fee of Waves in satoshi
+          Unix time of expiration of transaction to blockchain
          */
-        @SerializedName("matcherFee") var matcherFee: Long = 300000,
+        public let expirationTimestamp: Int64
+        
         /**
-         * Version number of the data structure of the transaction.
-         * The value has to be equal to 2
-         */
-        @SerializedName("version") var version: Int = WavesConstants.VERSION,
-        /**
-         * If the array is empty, then S= 3. If the array is not empty,
-         * then S = 3 + 2 × N + (P1 + P2 + ... + Pn), where N is the number of proofs in the array,
-         * Pn is the size on N-th proof in bytes.
-         * The maximum number of proofs in the array is 8. The maximum size of each proof is 64 bytes
-         */
-        @SerializedName("proofs") var proofs: MutableList<String?>? = null
-) {
+          If the array is empty, then S= 3. If the array is not empty,
+          then S = 3 + 2 × N + (P1 + P2 + ... + Pn), where N is the number of proofs in the array,
+          Pn is the size on N-th proof in bytes.
+          The maximum number of proofs in the array is 8. The maximum size of each proof is 64 bytes
+          */
+        public let proofs: [String]
 ```
 * CancelOrderRequest – cancel the order in DEX-matcher
-```kotlin
+```swift
 /**
- * Cancel Order Request in DEX-matcher, decentralized exchange of Waves.
- *
- * It collects orders from users who created CreateOrderRequest,
- * matches and sends it to blockchain it by Exchange transactions.
- */
-class CancelOrderRequest(
+      Cancel Order Request in DEX-matcher, decentralized exchange of Waves.
+
+      It collects orders from users who created CreateOrderRequest,
+      matches and sends it to blockchain it by Exchange transactions.
+     */
+    struct CancelOrder {
         /**
-         * Order Id of order to cancel
+          Order Id of order to cancel
          */
-        @SerializedName("orderId") var orderId: String = "",
+        public let orderId: String
+
         /**
-         * Sender address or alias
+          Order signature by account private key
          */
-        @SerializedName("sender") var sender: String = "",
+        public let signature: String
+
         /**
-         * Order signature by account private key
+          Account public key of the sender in Base58
          */
-        @SerializedName("signature") var signature: String? = null
-) {
+        public let senderPublicKey: String
+
+        public let amountAsset: String
+        public let priceAsset: String
 ```
