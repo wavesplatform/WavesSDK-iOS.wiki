@@ -26,7 +26,7 @@ enum TransactionType: Int8 {
     case invokeScript = 16
 }
 ```
-### Common transaction parameters.
+### Common transaction parameters
 ```swift
 public protocol BaseTransactionQueryProtocol {
     /**
