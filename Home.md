@@ -22,7 +22,7 @@
 * [Waves Ride IDE](https://ide.wavesplatform.com/) – IDE for RIDE smart contracts
 
 ## Testing
-You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from Faucet. And you can check any sent transactions on Wavesexplorer in Main or Test Net
+You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from Faucet. And you can check any sent transactions on Waves Explorer in MainNet or TestNet
 
 ## Blockchain for the people
 
