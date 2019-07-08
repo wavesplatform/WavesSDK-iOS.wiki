@@ -2,8 +2,6 @@ All source-code available [here](https://github.com/wavesplatform/WavesSDK-iOS)
 
 1. We use the cocoapods for linking dependency. You need add the source [Specs.git](https://github.com/wavesplatform/Specs.git) and also you add the pod WavesSDK into Podfile
 ```ruby
-source 'https://github.com/wavesplatform/Specs.git'
-source 'https://github.com/CocoaPods/Specs.git'
  
 platform :ios, '10.0'
 use_frameworks!(true)
