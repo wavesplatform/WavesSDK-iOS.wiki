@@ -2,7 +2,7 @@ The main service for working with Waves blockchain. Miners deploy their nodes. T
 
 For users, it looks like a normal Internet service on client-server principle. Each node is a synchronized, full or partial copy of a chain of blocks. Cloud infrastructure distribute requests from users.
 
-The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html)
+The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html) and [Test Node Service Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/assets)
 
 ## Methods list:
 ### Transaction micro-service:
