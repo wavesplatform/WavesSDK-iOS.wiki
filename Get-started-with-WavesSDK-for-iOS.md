@@ -2,9 +2,8 @@ All SDK source codes are available [here](https://github.com/wavesplatform/Waves
 
 ## 1. SDK installation
 
-We use cocoapods for the dependency linking. Please add the "WavesSDK" pod into your Podfile
+We use cocoapods for the dependency linking. To use Waves SDK in your Xcode project please add the "WavesSDK" pod into your Podfile:
 ```ruby
- 
 platform :ios, '10.0'
 use_frameworks!(true)
  
@@ -13,7 +12,8 @@ target 'WavesSDKExample' do
 end
 ```
 
-Further information about Podfile and cocoapods is available [here](https://guides.cocoapods.org/using/using-cocoapods.html)
+Check [this page](https://guides.cocoapods.org/using/using-cocoapods.html) to learn more about cocoapods.
+Please use [this instruction](https://guides.cocoapods.org/using/using-cocoapods.html) to start using Podfile.
 
 
 ## 2. Library initialization
