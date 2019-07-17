@@ -1,6 +1,8 @@
-All source-code available [here](https://github.com/wavesplatform/WavesSDK-iOS)
+All SDK source codes are available [here](https://github.com/wavesplatform/WavesSDK-iOS)
 
-1. We use the cocoapods for linking dependency. You need add the source [Specs.git](https://github.com/wavesplatform/Specs.git) and also you add the pod WavesSDK into Podfile
+1. SDK installation
+
+We use the cocoapods for dependency linking. Please add the "WavesSDK" pod into your Podfile
 ```ruby
  
 platform :ios, '10.0'
@@ -10,6 +12,9 @@ target 'WavesSDKExample' do
   pod 'WavesSDK'
 end
 ```
+
+Further information about Podfile and cocoapods is available [here](https://guides.cocoapods.org/using/using-cocoapods.html)
+
 2. Add library initialization to application() method in your AppDelegate-class or use Test-Net for testing
 ```swift
 import UIKit
