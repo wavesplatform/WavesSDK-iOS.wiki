@@ -1,6 +1,6 @@
 All SDK source codes are available [here](https://github.com/wavesplatform/WavesSDK-iOS)
 
-# 1. SDK installation
+## 1. SDK installation
 
 We use cocoapods for the dependency linking. Please add the "WavesSDK" pod into your Podfile
 ```ruby
