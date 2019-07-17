@@ -2,7 +2,7 @@ All SDK source codes are available [here](https://github.com/wavesplatform/Waves
 
 ## 1. SDK installation
 
-We use cocoapods for the dependency linking. To use Waves SDK in your Xcode project please add the "WavesSDK" pod into your Podfile:
+We use cocoapods for the dependency linking. To use Waves SDK in your Xcode workspace please add the "WavesSDK" pod into your Podfile:
 ```ruby
 platform :ios, '10.0'
 use_frameworks!(true)
@@ -18,7 +18,7 @@ Please use [this instruction](https://guides.cocoapods.org/using/using-cocoapods
 
 ## 2. Library initialization
 
-Add library initialization to application() method in your AppDelegate-class or use Test-Net for testing
+Add library initialization to application() method in your AppDelegate class by editing 'AddDelegate.swift' file. After that you will be able to use Waves SDK features in the app.
 ```swift
 import UIKit
 import WavesSDK
@@ -38,6 +38,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
  
 }
 ```
+
 
 ## 3. Basic crypto example
 
