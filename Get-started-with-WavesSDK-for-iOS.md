@@ -12,7 +12,7 @@ target 'WavesSDKExample' do
 end
 ```
 
-Check [this page](https://guides.cocoapods.org/using/using-cocoapods.html) to learn more about cocoapods.
+Check [this page](https://cocoapods.org/) to learn more about cocoapods.
 Please use [this instruction](https://guides.cocoapods.org/using/using-cocoapods.html) to start using Podfile.
 
 
