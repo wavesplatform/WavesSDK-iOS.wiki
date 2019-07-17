@@ -15,7 +15,10 @@ end
 
 Further information about Podfile and cocoapods is available [here](https://guides.cocoapods.org/using/using-cocoapods.html)
 
-2. Add library initialization to application() method in your AppDelegate-class or use Test-Net for testing
+
+## 2. Library initialization
+
+Add library initialization to application() method in your AppDelegate-class or use Test-Net for testing
 ```swift
 import UIKit
 import WavesSDK
@@ -35,7 +38,10 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
  
 }
 ```
-3. Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in WavesCrypto.
+
+## 3. Basic crypto example
+
+Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in WavesCrypto.
 ```swift
 // Generate or add your seed-phrase
 val newSeed: String = WavesCrypto.randomSeed()
@@ -44,7 +50,10 @@ val address: String = WavesCrypto.addressBySeed(newSeed)
 ```
 You can see about other methods in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto)
 
-4. Now let's see how we can work with the blockchain.
+
+## 4. Blockchain integration
+
+Now let's see how we can work with the blockchain.
 ```swift
 //
 //  ViewController.swift
@@ -117,7 +126,7 @@ extension AssetListViewController: UITableViewDataSource {
 ```
 You can change service to [Data](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service), [Matcher](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) or [Node](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service)
 
-4. Signing and sending a transaction:
+Signing and sending a transaction:
 ```swift
 func sendTransaction() {
      
@@ -161,8 +170,11 @@ func sendTransaction() {
 ```
 Other examples of transactions available [here](https://github.com/wavesplatform/WavesSDK-iOS/blob/develop/WavesSDKTests/WavesServicesBroadcastTransactionsTest.swift) in tests
 
-5. You can find your transaction in [Explorer](https://wavesexplorer.com) by txId.
+## 5. Observing 
+You can find your transaction in [Explorer](https://wavesexplorer.com) by txId.
 
-6. You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from [Faucet](https://wavesexplorer.com/testnet/faucet). And you can check any sent transactions on Wavesexplorer in Main or Test Net
+## 6. Testing
+You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from [Faucet](https://wavesexplorer.com/testnet/faucet). And you can check any sent transactions on Wavesexplorer in Main or Test Net
 
-7. Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
+## 7. Well done!
+Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
