@@ -42,14 +42,20 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ## 3. Basic crypto example
 
-Now everything is ready to start using Waves. For example, we want to create a new seed-phrase and get address for blockchain. It is available in WavesCrypto.
+Now the application is ready to work with Waves Platform. Let's test it by implementing WavesCrypto functionality. For example, we could try creating a new seed-phrase and getting blockchain address for it. 
 ```swift
-// Generate or add your seed-phrase
-val newSeed: String = WavesCrypto.randomSeed()
-// Get address by seed-phrase
-val address: String = WavesCrypto.addressBySeed(newSeed)
+// importing WavesCrypto part of SDK
+import WavesSDKCrypto
+
+// creating a WavesCrypto object
+let crypto = WavesCrypto()
+
+// generating the seed-phrase
+let newSeed: Seed = crypto.randomSeed()
+// getting address of this seed-phrase
+let address: String = crypto.address(seed: newSeed, chainId: nil)!
 ```
-You can see about other methods in [WavesCrypto](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto)
+You can check the full list of WavesCrypto methods on [this page](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto).
 
 
 ## 4. Blockchain integration
