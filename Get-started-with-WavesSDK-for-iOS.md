@@ -1,5 +1,3 @@
-All SDK source codes are available [here](https://github.com/wavesplatform/WavesSDK-iOS)
-
 ## 1. SDK installation
 
 We use cocoapods for the dependency linking. To use Waves SDK in your Xcode workspace please add the "WavesSDK" pod into your Podfile:
@@ -12,13 +10,13 @@ target 'WavesSDKExample' do
 end
 ```
 
-Check [this page](https://cocoapods.org/) to learn more about cocoapods.
+Check [this page](https://cocoapods.org/) to learn more about cocoapods.<br>
 Please use [this instruction](https://guides.cocoapods.org/using/using-cocoapods.html) to start using Podfile.
 
 
 ## 2. Library initialization
 
-Add library initialization to application() method in your AppDelegate class by editing 'AddDelegate.swift' file. After that you will be able to use Waves SDK features in the app.
+Add library initialization to application() method in your AppDelegate class by editing 'AddDelegate.swift' file. <br>After that you will be able to use Waves SDK features in the app.
 ```swift
 import UIKit
 import WavesSDK
