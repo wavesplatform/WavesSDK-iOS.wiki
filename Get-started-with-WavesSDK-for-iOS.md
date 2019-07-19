@@ -60,39 +60,10 @@ You can check the full list of WavesCrypto methods on [this page](https://github
 
 ## 4. Blockchain integration
 
-Now let's see how we can work with the blockchain.
+Now let's see how iOS SDK can be associated with the blockchain.
 ```swift
-//
-//  ViewController.swift
-//  WavesSDK
-//
-//  Created by rprokofev on 03/04/2019.
-//  Copyright © 2019 Waves. All rights reserved.
-//
- 
-import UIKit
-import WavesSDK
-import WavesSDKCrypto
-import RxSwift
- 
-final class AssetCell: UITableViewCell {
-     
-    @IBOutlet var nameLabel: UILabel!   
-    @IBOutlet var balanceLabel: UILabel!
-}
- 
-final class AssetListViewController: UIViewController {
- 
-    @IBOutlet var tableView: UITableView!
-     
-    private var balances: NodeService.DTO.AddressAssetsBalance?
-    private var disposeBag: DisposeBag = DisposeBag()
-     
-    override func viewDidLoad() {
-        super.viewDidLoad()
-         
-        // Now you can get Waves balance from Node
-        WavesSDK.shared.services
+// getting current balances using account address
+WavesSDK.shared.services
             .nodeServices
             .assetsNodeService
             .assetsBalances(address: "SomeAddressInBase58")
@@ -104,40 +75,12 @@ final class AssetListViewController: UIViewController {
             .disposed(by: disposeBag)
     }
 }
- 
-// MARK: UITableViewDataSource
-extension AssetListViewController: UITableViewDataSource {
-     
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        return balances?.balances.count ?? 0
-    }
-     
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-         
-        let cell = tableView.dequeueReusableCell(withIdentifier: "AssetCell") as! AssetCell
-         
-        let balance = self.balances?.balances[indexPath.row]
-         
-        cell.nameLabel.text = balance?.issueTransaction.name
-         
-        let balanceValue = balance?.balance ?? 0
-        let decimals = Int(balance?.issueTransaction.decimals ?? 0)
-         
-        let value = Decimal(balanceValue) / pow(10, decimals)
-         
-        cell.balanceLabel.text = "\(value)"
-         
-        return cell
-    }
-}
 ```
-You can change service to [Data](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service), [Matcher](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) or [Node](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service)
 
-Signing and sending a transaction:
 ```swift
+// signing and sending a transaction
 func sendTransaction() {
-     
-    // Creation Transfer transaction and fill it with parameters
+    
     let seed = "My seed"
     guard let chainId = WavesSDK.shared.enviroment.scheme else { return }
     guard let address = WavesCrypto.shared.address(seed: seed, chainId: chainId) else { return }
@@ -159,7 +102,7 @@ func sendTransaction() {
                                                           feeAssetId: feeAssetId,
                                                           timestamp: timestamp,
                                                           senderPublicKey: senderPublicKey)
-    // Sign transfer transaction with seed
+    // sign transfer transaction using seed
     queryModel.signing(seed: seed, chainId: chainId)
      
     let send = NodeService.Query.Broadcast.transfer(queryModel)
@@ -175,7 +118,9 @@ func sendTransaction() {
         .disposed(by: disposeBag)
 }
 ```
-Other examples of transactions available [here](https://github.com/wavesplatform/WavesSDK-iOS/blob/develop/WavesSDKTests/WavesServicesBroadcastTransactionsTest.swift) in tests
+Other transactions examples are available [in tests](https://github.com/wavesplatform/WavesSDK-iOS/blob/develop/WavesSDKTests/WavesServicesBroadcastTransactionsTest.swift). 
+<br>
+You can also use [Data](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service), [Matcher](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Node](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service) services.
 
 ## 5. Observing 
 You can find your transaction in [Explorer](https://wavesexplorer.com) by txId.
