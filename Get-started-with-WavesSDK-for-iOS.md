@@ -123,11 +123,14 @@ Other transactions examples are available [in tests](https://github.com/wavespla
 <br><br>
 In this tutorial there is just a simple demonstration of Node Service features. In your cases you can also use [Data](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service), [Matcher](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Node](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service) services.
 
-## 5. Observing 
-You can find your transaction in [Explorer](https://wavesexplorer.com) by txId.
+## 5. Application running
+To run your application you will need a Waves Testnet account. Please create it in a [Waves Keeper](https://wavesplatform.com/products-keeper). After creating you have to add tokens to your Testnet account's balance using [Faucet](https://wavesexplorer.com/testnet/faucet): just insert account's address and get your 10 Waves 💰<br> 
+After that you can insert the account data to the code everywhere it's needed and run the app.
 
-## 6. Testing
-You can use [Explorer Testnet](https://wavesexplorer.com/testnet) for testing your app with libs. You can add test-Waves to your balance at the explorer in side menu from [Faucet](https://wavesexplorer.com/testnet/faucet). And you can check any sent transactions on Wavesexplorer in Main or Test Net
+## 6. Testing and observing
+Each transaction has an ID ("txId" property). So you can check if your transaction was successfully sent in the [Explorer](https://wavesexplorer.com/testnet) by inserting txId value into the search field on the top of the screen.
 
 ## 7. Well done!
-Basically that's it 😎You can find other [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Models), [Node-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service methods](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) for your beautiful app starts work with Waves 🤝
+Now you have your first iOS application associated with Waves platform 😎<br>
+To make it more powerful learn more about [transactions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Models), [Node-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service), [Matcher-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Data-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service) methods!<br><br>
+Have fun developing applications with Waves features!
