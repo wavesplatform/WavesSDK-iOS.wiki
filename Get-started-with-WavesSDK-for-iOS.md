@@ -60,9 +60,10 @@ You can check the full list of WavesCrypto methods on [this page](https://github
 
 ## 4. Blockchain integration
 
-Now let's see how iOS SDK can be associated with the blockchain.
+Now let's see how iOS SDK can be associated with the blockchain.<br>
+A real case solution is accessible in the [example directory](https://github.com/wavesplatform/WavesSDK-iOS/tree/develop/WavesSDKExample/Sources) and here are the important code parts of it:
 ```swift
-// getting current balances using account address
+// getting current account balances using its address
 WavesSDK.shared.services
             .nodeServices
             .assetsNodeService
@@ -78,7 +79,7 @@ WavesSDK.shared.services
 ```
 
 ```swift
-// signing and sending a transaction
+// signing and sending a transaction using account's seed
 func sendTransaction() {
     
     let seed = "My seed"
@@ -119,8 +120,8 @@ func sendTransaction() {
 }
 ```
 Other transactions examples are available [in tests](https://github.com/wavesplatform/WavesSDK-iOS/blob/develop/WavesSDKTests/WavesServicesBroadcastTransactionsTest.swift). 
-<br>
-You can also use [Data](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service), [Matcher](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Node](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service) services.
+<br><br>
+In this tutorial there is just a simple demonstration of Node Service features. In your cases you can also use [Data](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Data-Service), [Matcher](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service) and [Node](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service) services.
 
 ## 5. Observing 
 You can find your transaction in [Explorer](https://wavesexplorer.com) by txId.
