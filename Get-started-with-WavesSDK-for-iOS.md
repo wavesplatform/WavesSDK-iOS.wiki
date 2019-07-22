@@ -40,7 +40,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
 ## 3. Basic crypto example
 
-Now the application is ready to work with Waves Platform. Let's test it by implementing WavesCrypto functionality. For example, we could try creating a new seed-phrase and getting blockchain address for it. 
+Now the application is ready to work with Waves Platform. Let's test it by implementing WavesCrypto functionality. For example, we could try creating a new seed-phrase and getting the blockchain address for it. 
 ```swift
 // importing WavesCrypto part of SDK
 import WavesSDKCrypto
