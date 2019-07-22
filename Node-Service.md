@@ -1,6 +1,6 @@
 It is the most important service for working with Waves blockchain. 
 
-## How does the service work? 
+## How does the blockchain work? 
 Miners deploy their nodes that process requests, store all information about the network including transactions data, check compliance of new transactions to the network rules and confirm or reject tries to add a transaction to a new block. The network rewards miners for this with network tokens (MRT).
 
 For users, an application built using the Waves service looks like a normal Internet platform built on the client-server principle. Each node is a synchronized full or partial copy of the main chain of blocks. The cloud infrastructure distributes requests from users and makes their experience easy and usual.
