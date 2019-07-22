@@ -1,26 +1,26 @@
-Collection of functions to work with Waves basic types and crypto primitives used by Waves.
+Collection of functions used for cooperating with Waves basic types and crypto primitives.
 
 ## Main definitions
 
 ###### Seed or seed-phrase
-list of words which store all the information needed to recover a private key. Usually it generate from prepared 2048 words list by BIP39 mnemonic code and look like "same era morning alarm must faculty wealth sister wise myth install party fabric unaware depart" but can be any string with any length.
+is a list of words that stores all the information needed to recover a private key. Usually, it is generated from prepared by BIP39 mnemonic code 2048 words list and looks like `"same era morning alarm must faculty wealth sister wise myth install party fabric unaware depart"` but can be also any string with any length.
 
 ###### Private key or secret key
-it's a string or byte array is paired with a public key to set off algorithms for text encryption and decryption. It is created as part of public key cryptography during asymmetric-key encryption and used to decrypt and transform a message to a readable format. Public and private keys are paired for secure communication. It's give access to account! Loss or publicity of it can lead to loss of control of the funds registered to the blockchain address.
+is a string or byte array that can be paired with a public key for setting algorithms for text encryption and decryption. It is created as a part of public key cryptography during asymmetric-key encryption and used to decrypt and transform a message into a readable format. Public and private keys are paired for secure communication. It gives access to account! **Loss or publicity** of it can lead to loss of control of the funds registered to the blockchain address.
 
-###### Public-key
-t's a string or byte array, open or public part of pair public and private keys. Public key can be compute from private key only by owner. And only owner can create signatures by his private key. Everyone who have signature can verify it and owner by public key. Everyone can create address in blockchain by public key with Base58 encode.
+###### Public key
+is a string or byte array, open part of pair public and private keys. The public key can be computed from the private key only by the owner. The owner can also create signatures with his private key. Everyone who has a signature can verify it.
 
 ###### Base64
-binary-to-text and reverse encoding function function used to represent binary data in an ASCII string format by translating it into a radix-64 representation. The implementation uses A–Z, a–z, and 0–9 for the first 62 values and '+', '/' characters. In Waves blockchain it often uses for different attachments and aliases.
+is a binary-to-text and text-to-binary encoding that functions use to represent binary data in the ASCII string format by translating it into a radix-64 representation. The implementation uses A–Z, a–z, and 0–9 and '+', '/' characters for the first 62 values. In Waves blockchain it is often used for different attachments and aliases.
 
 ###### Base58
-binary-to-text and reverse encoding function used to represent large integers as alphanumeric text. Compared to Base64 the following similar-looking letters are omitted: * 0 (zero), O (capital o), I (capital i) and l (lower case L) as well as the non-alphanumeric characters '+', '/'. 
+is a binary-to-text and text-to-binary encoding used by functions to represent large integers as alphanumeric text. Compared to Base64 the following similar-looking letters are omitted: * 0 (zero), O (capital o), I (capital i) and l (lower case L) as well as the non-alphanumeric characters '+', '/'. 
 
-Crypto-methods blake2b, keccak and sha256 needs for creation private key from seed.
+Crypto-methods blake2b, keccak and sha256 are used for the private key from seed creation.
 
 ###### Signification
-is the process of calculation specific crypto-function that returns a unique data array from data transaction and unique data of private key known only by owner. Signature determines issuer public key who create the transaction.
+is a process of specific crypto-function calculation that returns the unique data array from data transaction and the unique data of private key known only by the owner. The signature determines if the issuer public key equals the transaction creator's public key.
 
 ## Methods list:
 
