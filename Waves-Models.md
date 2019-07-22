@@ -1,13 +1,15 @@
-Models of transactions and other data transfer objects for work with Waves Services, also it is release signing data with private key. It contains transactions and matcher requests
+This collection contains the models of transactions and other data transfer objects needed for correct Waves Services work. Also, it makes private key signing possible and contains matcher requests
 
 # Transactions
 
-All information sends to the blockchain by transactions signed by the sender's private key. Transactions are validates by node owner for correctness of data, commission and signature. After it transaction writes to block by miners.
+A piece of information can be sent to the blockchain via a transaction signed by the sender's private key. Transactions are validated and checked for data correctness by the node owner with a signature after paying a commission. After that, the transaction is written to a block by a miner.
 
-Find full methods list of the Node available in [Node-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service)
+The full list of the Node service features is available on the [Node-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service) page.
 
-There are a total of 16 transactions of the Waves platform. There is no exchange-transaction in this implementation. It will available soon. Also there is no genesis-transaction it is the first transaction in blockchain and deprecated payment-transaction.
+There are 16 Waves platform transactions in total. 
+_Please notice that there is no exchange-transaction in this implementation (it will be available soon). Also, there are no genesis-transaction, as it is the first transaction in the blockchain, and deprecated payment-transaction._
 
+### Each transaction has a type number
 ```swift
 enum TransactionType: Int8 {
     case issue = 3
