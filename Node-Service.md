@@ -1,4 +1,4 @@
-It is the most important service for working with Waves blockchain. 
+It is the main SDK part and the most important service for Waves platform integration.
 
 ## How does the blockchain work? 
 Miners deploy their nodes that process requests, store all information about the network including transactions data, check compliance of new transactions to the network rules and confirm or reject tries to add a transaction to a new block. The network rewards miners for this with network tokens (MRT).
@@ -7,7 +7,7 @@ For users, an application built using the Waves service looks like a normal Inte
 
 ## Methods list
 
-You can integrate your iOS application with Waves platform using this collection of SDK methods.<br>
+You can integrate Waves platform features to your iOS application using this collection of SDK methods.<br>
 The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html) and [Test Node Service Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/assets).
 
 ### Transaction micro-service:
