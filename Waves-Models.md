@@ -6,7 +6,7 @@ A piece of information can be sent to the blockchain via a transaction signed by
 
 The full list of the Node service features is available on the [Node-Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Node-Service) page.
 
-There are 16 Waves platform transactions in total. 
+There are 16 Waves platform transactions in total. <br><br>
 _Please notice that there is no exchange-transaction in this implementation (it will be available soon). Also, there are no genesis-transaction, as it is the first transaction in the blockchain, and deprecated payment-transaction._
 
 ### Each transaction has a type number
