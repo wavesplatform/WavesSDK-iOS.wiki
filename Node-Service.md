@@ -1,10 +1,15 @@
-The main service for working with Waves blockchain. Miners deploy their nodes. They process requests, store all information about the network, transactions, and check new transactions with network rules, confirm or reject tries to mate a transaction in a new block. The network rewards miners for this with network tokens.
+It is the most important service for working with Waves blockchain. 
 
-For users, it looks like a normal Internet service on client-server principle. Each node is a synchronized, full or partial copy of a chain of blocks. Cloud infrastructure distribute requests from users.
+## How does the service work? 
+Miners deploy their nodes that process requests, store all information about the network including transactions data, check compliance of new transactions to the network rules and confirm or reject tries to add a transaction to a new block. The network rewards miners for this with network tokens (MRT).
 
-The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html) and [Test Node Service Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/assets)
+For users, an application built using the Waves service looks like a normal Internet platform built on the client-server principle. Each node is a synchronized full or partial copy of the main chain of blocks. The cloud infrastructure distributes requests from users and makes their experience easy and usual.
 
-## Methods list:
+## Methods list
+
+You can integrate your iOS application with Waves platform using this collection of SDK methods.<br>
+The full list of node methods is available at [Node Service Swagger](https://nodes.wavesnodes.com/api-docs/index.html) and [Test Node Service Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/assets).
+
 ### Transaction micro-service:
 * broadcast() – sends transaction request, that contains transaction body with type (like Transfer, Data, Invoke etc.)
 ```swift
