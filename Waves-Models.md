@@ -1,6 +1,5 @@
 This collection contains the models of transactions and other data transfer objects that you will need for integrating the Waves Services functionality. To read more about transactions please visit the [definitions page](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Main-Definitions).
-
-There are 16 Waves platform transactions in total. <br><br>
+<br>
 
 ### Each transaction has a type number
 ```swift
