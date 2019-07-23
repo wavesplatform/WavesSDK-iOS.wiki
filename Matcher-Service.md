@@ -1,8 +1,9 @@
-It is matcher for DEX, decentralized exchange of Waves. It collects orders from users who created Create Order Request, matches and sends it to blockchain by Exchange transactions.
-
-The full list of matcher methods is available at [Matcher Service Swagger](https://matcher.wavesplatform.com/api-docs/index.html#/matcher) and [Test Matcher Service Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/matcher)
+This service contains methods for integrating Matcher (aka DEX) features into the app. DEX is a hosted by Waves decentralized exchange platform that can be used on the [official page](https://dex.wavesplatform.com).
 
 ## Methods list:
+
+Please notice that the full list of Matcher methods is available at [Matcher Service Swagger](https://matcher.wavesplatform.com/api-docs/index.html#/matcher) and [Test Matcher Service Swagger](https://pool.testnet.wavesnodes.com/api-docs/index.html#/matcher)
+
 ### Orderbook Matcher micro-service:
 * createOrder()
 ```swift
