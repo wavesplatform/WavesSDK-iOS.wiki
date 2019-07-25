@@ -1,3 +1,6 @@
+It's easy to start using Waves iOS SDK. This page contains a QuickStart tutorial that will help you to build your first app with the SDK integrated. <br>
+The source code of the application that's used as an example is available in the [examples directory](https://github.com/wavesplatform/WavesSDK-iOS/tree/develop/WavesSDKExamples). You can run it via XCode after installing the WavesSDK using pods: run <code>pod install</code> in Terminal.
+
 ## 1. SDK installation
 
 We use cocoapods for the dependency linking. To use Waves SDK in your Xcode workspace please add the "WavesSDK" pod into your Podfile:
@@ -59,7 +62,7 @@ You can check the full list of WavesCrypto methods on [this page](https://github
 ## 4. Blockchain integration
 
 Now let's see how iOS SDK can be associated with the blockchain.<br>
-A real case solution is accessible in the [example directory](https://github.com/wavesplatform/WavesSDK-iOS/tree/develop/WavesSDKExample/Sources) and here are the important code parts of it:
+A real case solution is accessible in the [example directory](https://github.com/wavesplatform/WavesSDK-iOS/tree/develop/WavesSDKExamples) and here are the important code parts of it:
 ```swift
 // getting current account balances using its address
 WavesSDK.shared.services
