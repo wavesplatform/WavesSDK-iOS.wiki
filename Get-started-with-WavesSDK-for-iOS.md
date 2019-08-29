@@ -19,7 +19,7 @@ Please use [this instruction](https://guides.cocoapods.org/using/using-cocoapods
 
 ## 2. Library initialization
 
-Add library initialization to application() method in your AppDelegate class by editing 'AddDelegate.swift' file. <br>After that you will be able to use Waves SDK features in the app.
+Add library initialization to application() method in your AppDelegate class by editing 'AppDelegate.swift' file. <br>After that you will be able to use Waves SDK features in the app.
 ```swift
 import UIKit
 import WavesSDK
@@ -54,7 +54,8 @@ let crypto = WavesCrypto()
 // generating the seed-phrase
 let newSeed: Seed = crypto.randomSeed()
 // getting address of this seed-phrase
-let address: String = crypto.address(seed: newSeed, chainId: nil)!
+// provide chosen network byte in the chainId field ("T" for the Testent, "W" for the Mainnet)
+let address: String = crypto.address(seed: newSeed, chainId: "T")!
 ```
 You can check the full list of WavesCrypto methods on [this page](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto).
 
