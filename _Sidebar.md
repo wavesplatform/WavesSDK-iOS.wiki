@@ -5,5 +5,5 @@
 #### [Matcher Service](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Matcher-Service)
 #### [Waves Crypto](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Crypto)
 #### [Waves Models](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Models)
-#### [Waves-Keeper](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Keeper)
+#### [Waves Keeper](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Waves-Keeper)
 #### [Definitions](https://github.com/wavesplatform/WavesSDK-iOS/wiki/Main-Definitions)
