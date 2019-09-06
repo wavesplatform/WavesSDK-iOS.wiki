@@ -72,7 +72,7 @@ The URL transfer to WavesKeeper
                                   fee: 100000,
                                   attachment: "First",
                                   feeAssetId: "WAVES",
-                                  chainId: "W")
+                                  chainId: "T")
 
     // 1. Send transaction to Waves keeper for send                              
             WavesKeeper
