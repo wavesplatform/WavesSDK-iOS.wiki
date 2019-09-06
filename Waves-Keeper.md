@@ -2,7 +2,7 @@ Mobile keeper is part of Waves client app, it designed to send or sign transacti
 
 For using Mobile keeper you must create an application with this Waves Mobile SDK, create one of allowed transactions and send it via special intent to keeper. User will see details of your transaction and accept or reject it. You can create two options for keeper: sign or send. Both ways returns signed transaction after user accept, but send also add transaction to Waves blockchain.
 
-Now we support only three main types: transfer, data and invoke script transactions. In future keeper will support all types. You can find examples of transactions [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt) and all examples of this tutotial is [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/example/src/main/java/com/mysite/mywavesapplication/MainActivity.kt)
+Now we support only three main types: transfer, data and invoke script transactions. In future keeper will support all types. You can find examples of transactions [here](https://github.com/wavesplatform/WavesSDK-iOS/blob/develop/WavesKeeperExample/KeeperExample/Transactions.swift) and all examples of this tutotial is [here](https://github.com/wavesplatform/WavesSDK-iOS/blob/develop/WavesKeeperExample/)
 
 
 ### 1. Install WaveSDK before Waves Keeper using
