@@ -5,10 +5,10 @@ For using Mobile keeper you must create an application with this Waves Mobile SD
 Now we support only three main types: transfer, data and invoke script transactions. In future keeper will support all types. You can find examples of transactions [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/wavesplatform/src/androidTest/java/com/wavesplatform/sdk/net/service/WavesServiceTest.kt) and all examples of this tutotial is [here](https://github.com/wavesplatform/WavesSDK-android/blob/develop/example/src/main/java/com/mysite/mywavesapplication/MainActivity.kt)
 
 
-1. Install WaveSDK before Waves Keeper using
+### 1. Install WaveSDK before Waves Keeper using
 [How install WavesSDK?](https://github.com/wavesplatform/WavesSDK-iOS.wiki.git)
 
-2. Configure dApp before Waves Keeper using
+### 2. Configure dApp before Waves Keeper using
 
 To transfer data between DApp and Keeper, you must register the URL scheme.
 [How register the URL scheme?](https://developer.apple.com/documentation/uikit/inter-process_communication/allowing_apps_and_websites_to_link_to_your_content/defining_a_custom_url_scheme_for_your_app)
@@ -59,7 +59,7 @@ The URL transfer to WavesKeeper
 
 ```
 
-2. Prepare and send transaction to Waves keeper for add it to Waves blockchain or just get signification from it
+### 3. Prepare and send transaction to Waves keeper for add it to Waves blockchain or just get signification from it
 ```swift
     // Preparing Send transaction, use also DataTransaction or InvokeScriptTransaction
 
