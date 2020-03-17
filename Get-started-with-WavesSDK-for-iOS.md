@@ -8,7 +8,7 @@ We use cocoapods for the dependency linking. To use Waves SDK in your Xcode work
 platform :ios, '10.0'
 use_frameworks!(true)
  
-target 'WavesSDKExample' do
+target '<ProjectName>' do
   pod 'WavesSDK'
 end
 ```
